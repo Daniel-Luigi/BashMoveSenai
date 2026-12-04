@@ -131,6 +131,7 @@ document.addEventListener('submit',async e=>{try{
  }catch(err){toast(err.message||'Não foi possível salvar') }});
 $('profileCard').addEventListener('click',e=>{if(e.target.id==='editProfileBtn')modal('Editar perfil',`<form id="editProfileForm"><label>Nome público</label><input name="full_name" value="${esc(profile.full_name)}" required><label>Foto de perfil</label><input type="file" name="photo" accept="image/png,image/jpeg,image/webp"><label>Apresentação</label><textarea name="bio">${esc(profile.bio||'')}</textarea><button class="btn full">Salvar perfil</button></form>`)});
 document.addEventListener('submit',async e=>{if(e.target.id==='editProfileForm'){e.preventDefault();try{let f=new FormData(e.target),avatar_url=profile.avatar_url;if(f.get('photo')?.size)avatar_url=await upload(f.get('photo'));let {error}=await supabase.from('profiles').update({full_name:f.get('full_name'),avatar_url,bio:f.get('bio')}).eq('id',user.id);if(error)throw error;closeModal();await loadProfile();render();toast('Perfil atualizado')}catch(err){toast(err.message)}}});
-boot().catch(e=>toast(e.message));\nif('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+boot().catch(e=>toast(e.message));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
